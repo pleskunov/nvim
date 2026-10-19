@@ -68,7 +68,7 @@ parser/%.$(EXT): grammars/tree-sitter-%/grammar.js \
 	@mkdir -p parser
 	@echo "Building $* (ABI $(ABI), $(OS))"
 	@cd grammars/tree-sitter-$* && $(TS) generate --abi $(ABI)
-	@cd grammars/tree-sitter-$* && CC="$(CC)" $(TS) build -o "$(abspath $@)"
+	@cd grammars/tree-sitter-$* && CC="$(CC)" $(TS) build -v -o "$(abspath $@)"
 
 # C++ grammar depends on the C grammar.
 parser/cpp.$(EXT): grammars/tree-sitter-c/grammar.js
