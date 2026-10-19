@@ -30,12 +30,21 @@ GRAMMARS := $(wildcard grammars/tree-sitter-*/grammar.js)
 LANGUAGES := $(patsubst grammars/tree-sitter-%/grammar.js,%,$(GRAMMARS))
 PARSERS := $(addprefix parser/,$(addsuffix .$(EXT),$(LANGUAGES)))
 
+# Generated Tree-sitter files
+GENERATED := $(foreach lang,$(LANGUAGES), \
+    grammars/tree-sitter-$(lang)/src/parser.c \
+    grammars/tree-sitter-$(lang)/src/grammar.json \
+    grammars/tree-sitter-$(lang)/src/node-types.json \
+    grammars/tree-sitter-$(lang)/src/tree_sitter/parser.h \
+    grammars/tree-sitter-$(lang)/src/tree_sitter/alloc.h \
+    grammars/tree-sitter-$(lang)/src/tree_sitter/array.h)
+
 # Track ABI changes
 ABI_STAMP := parser/.abi-$(ABI)
 
 .DEFAULT_GOAL := all
 
-.PHONY: all clean rebuild info
+.PHONY: all clean purge rebuild info
 .DELETE_ON_ERROR:
 
 all: $(PARSERS)
@@ -74,6 +83,9 @@ info:
 
 clean:
 	rm -f parser/*.so parser/*.dylib parser/.abi-*
+
+purge: clean
+	rm -f $(GENERATED)
 
 rebuild:
 	$(MAKE) clean
