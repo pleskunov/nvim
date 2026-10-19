@@ -1,2 +1,12 @@
-parser/*.dylib
-parser/*.so
+# Tree-sitter generated sources
+/grammars/tree-sitter-*/src/grammar.json
+/grammars/tree-sitter-*/src/node-types.json
+/grammars/tree-sitter-*/src/parser.c
+/grammars/tree-sitter-*/src/tree_sitter/alloc.h
+/grammars/tree-sitter-*/src/tree_sitter/array.h
+/grammars/tree-sitter-*/src/tree_sitter/parser.h
+
+# Compiled parsers
+/parser/*.dylib
+/parser/*.so
+/parser/.abi-*
