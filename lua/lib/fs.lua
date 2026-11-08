@@ -1,8 +1,8 @@
 local M = {}
 
----Create a directory, including missing parents.
----@param path string
----@return boolean
+--- Creates a directory, including missing parents.
+--- @param path string
+--- @return boolean
 local function mkdir(path)
   if vim.fn.isdirectory(path) == 1 then
     return true
