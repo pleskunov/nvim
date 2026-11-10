@@ -1,3 +1,4 @@
 require('core')
-require('pack').setup()
-require('plugins').configure()
+require('pkgs').setup()
+require('langs').configure()
+require('ts').configure()

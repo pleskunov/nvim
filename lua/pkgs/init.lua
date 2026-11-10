@@ -1,7 +1,7 @@
 local M = {}
 
-local specs = require('pack.specs')
-local hooks = require('pack.hooks')
+local specs = require('pkgs.specs')
+local hooks = require('pkgs.hooks')
 local opts = { confirm = false, load = false }
 
 function M.setup()
