@@ -13,6 +13,22 @@ local function map(modes, lhs, rhs, opts)
   vim.keymap.set(modes, lhs, rhs, options)
 end
 
+--- Defines a mapping function bound to a buffer.
+---@param buf integer
+---@param prefix string?
+---@return function
+local function for_buffer(buf, prefix)
+  prefix = prefix or 'NONE'
+
+  return function(modes, lhs, rhs, desc)
+    map(modes, lhs, rhs, {
+      buffer = buf,
+      desc = desc and (prefix .. ': ' .. desc) or nil,
+    })
+  end
+end
+
 M.map = map
+M.for_buffer = for_buffer
 
 return M
