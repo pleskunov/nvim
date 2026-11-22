@@ -1,6 +1,6 @@
 local M = {}
 
-local blink = require('blink')
+local blink = require('blink.cmp')
 local tsc = require('telescope.builtin')
 
 --- Configures neovim to use LSP servers.
