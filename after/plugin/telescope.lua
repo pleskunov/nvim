@@ -5,23 +5,22 @@ end
 
 local action_layout = require("telescope.actions.layout")
 local builtin = require('telescope.builtin')
+local key = require('lib.key')
 
 -- Keymaps
-local map = vim.keymap.set
-
-map('n', '<leader>sf', builtin.find_files, { desc = 'Telescope search files' })
-map('n', '<leader>sg', builtin.live_grep, { desc = 'Telescope search with grep' })
-map('n', '<leader>fb', builtin.buffers, { desc = 'Telescope buffers' })
-map('n', '<leader>fh', builtin.help_tags, { desc = 'Telescope help tags' })
-map('n', '<leader>sw', function()
+key.map('n', '<leader>sf', builtin.find_files, { desc = 'Telescope: [s]earch [f]iles' })
+key.map('n', '<leader>sg', builtin.live_grep, { desc = 'Telescope: [s]earch with [g]rep' })
+key.map('n', '<leader>fb', builtin.buffers, { desc = 'Telescope: [f]ind [b]uffers' })
+key.map('n', '<leader>fh', builtin.help_tags, { desc = 'Telescope [f]ind [h]elp [t]ags' })
+key.map('n', '<leader>sw', function()
     builtin.grep_string({ search = vim.fn.expand('<cword>') })
   end,
-  { desc = 'Search current word' }
+  { desc = 'Telescope: [s]earch current [w]ord' }
 )
-map('n', '<leader>sW', function()
+key.map('n', '<leader>sW', function()
     builtin.grep_string({ search = vim.fn.expand('<cWORD>') })
   end,
-  { desc = 'Search current WORD' }
+  { desc = 'Telescope: [s]earch current [W]ORD' }
 )
 
 telescope.setup {
