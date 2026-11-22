@@ -1,8 +1,8 @@
 -- Runtime environment
 
-local fs = require("lib.fs")
+local fs = require('lib.fs')
 
-local undo_dir = vim.fn.stdpath("state") .. "/undo"
+local undo_dir = vim.fn.stdpath('state') .. '/undo'
 
 fs.mkdir(undo_dir)
 
