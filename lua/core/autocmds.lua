@@ -7,6 +7,7 @@ local group = augroup('CustomAutoCmds', { clear = true })
 
 -- Do not comment new lines
 autocmd('BufEnter', {
+  group = group,
   pattern = '*',
   command = 'set fo-=c fo-=r fo-=o'
 })
