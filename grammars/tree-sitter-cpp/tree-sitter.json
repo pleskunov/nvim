@@ -15,7 +15,7 @@
       ],
       "highlights": [
         "../../queries/c/highlights.scm",
-        "../../queries/cpp/highlights.scm",
+        "../../queries/cpp/highlights.scm"
       ],
       "injections": "../../queries/cpp/injections.scm",
       "tags": "../../queries/cpp/tags.scm",
