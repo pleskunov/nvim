@@ -9,13 +9,13 @@
         "rs"
       ],
       "highlights": [
-        "queries/highlights.scm"
+        "../../queries/rust/highlights.scm"
       ],
       "injections": [
-        "queries/injections.scm"
+        "../../queries/rust/injections.scm"
       ],
       "tags": [
-        "queries/tags.scm"
+        "../../queries/rust/tags.scm"
       ],
       "injection-regex": "rust"
     }
@@ -43,11 +43,11 @@
     }
   },
   "bindings": {
-    "c": true,
-    "go": true,
-    "node": true,
-    "python": true,
-    "rust": true,
-    "swift": true
+    "c": false,
+    "go": false,
+    "node": false,
+    "python": false,
+    "rust": false,
+    "swift": false
   }
 }

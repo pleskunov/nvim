@@ -10,7 +10,7 @@
         "c",
         "h"
       ],
-      "highlights": "queries/highlights.scm",
+      "highlights": "../../queries/c/highlights.scm",
       "injection-regex": "^(c|h)$"
     }
   ],
@@ -33,12 +33,12 @@
     }
   },
   "bindings": {
-    "c": true,
+    "c": false,
     "go": false,
     "java": false,
-    "node": true,
-    "python": true,
-    "rust": true,
+    "node": false,
+    "python": false,
+    "rust": false,
     "swift": false,
     "zig": false
   }

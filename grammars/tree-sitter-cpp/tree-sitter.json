@@ -14,11 +14,11 @@
         "h"
       ],
       "highlights": [
-        "node_modules/tree-sitter-c/queries/highlights.scm",
-        "queries/highlights.scm"
+        "../../queries/c/highlights.scm",
+        "../../queries/cpp/highlights.scm",
       ],
-      "injections": "queries/injections.scm",
-      "tags": "queries/tags.scm",
+      "injections": "../../queries/cpp/injections.scm",
+      "tags": "../../queries/cpp/tags.scm",
       "injection-regex": "^(cc|cpp)$"
     }
   ],
@@ -45,11 +45,11 @@
     }
   },
   "bindings": {
-    "c": true,
-    "go": true,
-    "node": true,
-    "python": true,
-    "rust": true,
-    "swift": true
+    "c": false,
+    "go": false,
+    "node": false,
+    "python": false,
+    "rust": false,
+    "swift": false
   }
 }
