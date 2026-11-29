@@ -1,25 +1,34 @@
+-- Minimal sticky context header. Replaces nvim-treesitter-context.
+-- Shows the first line of the enclosing function/class pinned to the
+-- top of the window when that line has scrolled offscreen above.
+--
+-- One level of context only (innermost enclosing). Extend CONTEXT_TYPES
+-- to support more languages or richer node kinds.
+--
+-- Original implementation by Tony (https://github.com/tonybanters/nvim)
+
 local M = { enabled = true }
 local ctx_buf, ctx_win
 
 local CONTEXT_TYPES = {
-    -- C / PHP
+    -- C / C++
     function_definition = true,
-    method_declaration = true,
-    class_declaration = true,
+    class_specifier = true,
+    struct_specifier = true,
+    union_specifier = true,
+    enum_specifier = true,
+    namespace_definition = true,
+    lambda_expression = true,
+    linkage_specification = true,
     -- Lua
     function_declaration = true,
     -- Rust
     function_item = true,
     impl_item = true,
     trait_item = true,
-    -- Go (function_declaration shared)
-    -- JS
-    method_definition = true,
-    arrow_function = true,
-    -- Zig
-    fn_proto = true,
-    -- Nix
-    function_expression = true,
+    struct_expression = true,
+    union_item = true,
+    enum_item = true,
 }
 
 local function close_ctx()
@@ -85,13 +94,13 @@ local function update_ctx()
     vim.api.nvim_win_set_config(ctx_win, config)
   else
     ctx_win = vim.api.nvim_open_win(ctx_buf, false, config)
-    vim.wo[ctx_win].winhighlight = "Normal:TonyContext,NormalFloat:TonyContext"
+    vim.wo[ctx_win].winhighlight = "Normal:LocalContext,NormalFloat:LocalContext"
   end
 end
 
-vim.api.nvim_set_hl(0, "CustomContext", { link = "NormalFloat", default = true })
+vim.api.nvim_set_hl(0, "LocalContext", { link = "NormalFloat", default = true })
 
-local group = vim.api.nvim_create_augroup("CustomContext", { clear = true })
+local group = vim.api.nvim_create_augroup("LocalContext", { clear = true })
 vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI", "WinScrolled", "BufEnter" }, {
   group = group,
   callback = update_ctx,
@@ -102,13 +111,13 @@ vim.api.nvim_create_autocmd({ "BufLeave", "WinLeave" }, {
 })
 
 vim.keymap.set("n", "<leader>th", function()
-    M.enabled = false
-    close_ctx()
+  M.enabled = false
+  close_ctx()
 end, { desc = "Hide context header" })
 
 vim.keymap.set("n", "<leader>tu", function()
-    M.enabled = true
-    update_ctx()
+  M.enabled = true
+  update_ctx()
 end, { desc = "Unhide context header" })
 
 return M
