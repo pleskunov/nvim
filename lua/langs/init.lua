@@ -95,7 +95,9 @@ local function configure()
   local servers = {
     'clangd',
     'lua_ls',
-    'rust_analyzer'
+    'rust_analyzer',
+    --'ruff',
+    --'ty'
   }
 
   for _, name in ipairs(servers) do
