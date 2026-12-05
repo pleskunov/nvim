@@ -5,7 +5,7 @@ local function configure()
   vim.treesitter.language.register('nasm', 'asm')
 
   vim.api.nvim_create_autocmd('FileType', {
-    pattern = { 'c', 'cpp', 'lua', 'rust', 'asm' },
+    pattern = { 'c', 'cpp', 'lua', 'rust', 'asm', 'py' },
     callback = function(args)
       -- Enable indentation (experimental, incompatibale with vim.opt.smartindent)
       vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
