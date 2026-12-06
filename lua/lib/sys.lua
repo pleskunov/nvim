@@ -7,7 +7,7 @@ local function exec(cmd, cwd)
   local result = vim.system(cmd, { cwd = cwd, text = true }):wait()
 
   if result.code ~= 0 then
-    error(string.format("Build failed: %s\n%s", table.concat(cmd, " "), result.stderr or ""))
+    error(string.format("Command failed: %s\n%s", table.concat(cmd, " "), result.stderr or ""))
   end
 end
 
