@@ -5,7 +5,7 @@ local hooks = function(event)
   local kind = event.data.kind
   local cwd = event.data.path
 
-  if kind ~= 'install' or kind ~= 'update' then
+  if kind ~= 'install' and kind ~= 'update' then
     return
   end
 
