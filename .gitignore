@@ -10,3 +10,6 @@
 /parser/*.dylib
 /parser/*.so
 /parser/.abi-*
+
+# vim.pack
+nvim-pack-lock.json
