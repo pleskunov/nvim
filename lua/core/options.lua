@@ -1,6 +1,6 @@
 -- Options
 
-local o = vim.opt
+local o = vim.o
 local g = vim.g
 
 -- Editing
@@ -30,7 +30,7 @@ o.relativenumber = true
 o.cursorline = true
 o.signcolumn = 'yes'
 o.colorcolumn = '120'
-o.shortmess:append 'sI'
+vim.opt.shortmess:append 'sI'
 o.pumheight = 20
 o.pumblend = 10
 o.winblend = 0
