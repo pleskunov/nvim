@@ -16,9 +16,8 @@ autocmd('BufEnter', {
 autocmd('TextYankPost', {
   group = group,
   callback = function()
-    vim.highlight.on_yank()
+    vim.hl.hl_op({ higroup = 'IncSearch', timeout = 300 })
   end,
-  --pattern = '*',
 })
 
 -- Enable wrap, linebreaks and spell check for text files
