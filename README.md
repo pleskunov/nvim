@@ -1,6 +1,6 @@
 # nvim
 
-My Neovim configuration for C, C++, Rust, Lua, and assembly. Minimum abstractions and dependencies. Written in Lua, uses built-in package management and LSP configuration and locally compiled Tree-sitter parsers.
+My Neovim configuration for C, C++, Rust, Lua, and assembly development. Minimum abstractions and dependencies. Written in Lua, uses built-in package management and LSP configuration and locally compiled Tree-sitter parsers.
 
 ## Configuration
 
