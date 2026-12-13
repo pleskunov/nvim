@@ -11,11 +11,9 @@ local function configure()
       'lua',
       'rust',
       'asm',
-      'py'
+      'python'
     },
     callback = function(args)
-      -- Enable indentation (experimental, incompatibale with vim.opt.smartindent)
-      vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
       -- Enable syntax highlighting
       vim.treesitter.start(args.buf)
     end,
